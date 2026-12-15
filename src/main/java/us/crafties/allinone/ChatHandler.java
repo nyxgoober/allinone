@@ -107,7 +107,8 @@ public final class ChatHandler {
 
     public static void refreshTeams() {
         MinecraftServer server = AllinoneMod.server();
-        if (server == null) return;
+        // No player list yet during SERVER_STARTING; JOIN applies teams as players connect.
+        if (server == null || server.getPlayerList() == null) return;
         for (ServerPlayer player : server.getPlayerList().getPlayers()) {
             updateTeam(player);
         }
