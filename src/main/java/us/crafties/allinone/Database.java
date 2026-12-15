@@ -81,7 +81,7 @@ public final class Database {
                 + "It was renamed to {}{} and a new database will be created.",
                 file.getFileName(), version, SCHEMA_VERSION, file.getFileName(), suffix);
         move(file, file.resolveSibling(file.getFileName() + suffix));
-        moveWalm(file, ".wal");
+        moveWalm(file, "-wal");
         moveWalm(file, "-shm");
     }
 
@@ -131,7 +131,7 @@ public final class Database {
                         + "x REAL NOT NULL, y REAL NOT NULL, z REAL NOT NULL, "
                         + "yaw REAL NOT NULL, pitch REAL NOT NULL)");
                 st.executeUpdate("CREATE TABLE ip_bans ("
-                        + "ip TEXT PRIMARY KEY, reason TEXT, moderator TEXT, expires INTEGER NOT NULL)");
+                        + "ip TEXT PRIMARY KEY, name TEXT, reason TEXT, moderator TEXT, expires INTEGER NOT NULL)");
                 st.executeUpdate("CREATE TABLE player_ips (uuid TEXT PRIMARY KEY, ip TEXT NOT NULL)");
             }
             st.execute("PRAGMA user_version = " + SCHEMA_VERSION);
